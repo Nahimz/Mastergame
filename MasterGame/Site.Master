@@ -1,0 +1,107 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="MasterGame.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MasterGame</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="~/Content/site.css?v=3" rel="stylesheet" runat="server" id="cssSitio" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="shell">
+            <aside class="sidebar" id="sidebar">
+                <a class="brand" href="<%: ResolveUrl("~/Default.aspx") %>">
+                    <span class="brand-icon"><i class="bi bi-controller"></i></span>
+                    <span class="brand-name">MASTER<span>GAME</span></span>
+                </a>
+
+                <div class="nav-label">Explorar</div>
+                <nav class="side-nav">
+                    <asp:HyperLink runat="server" NavigateUrl="~/Default.aspx"><i class="bi bi-house-door"></i> Inicio</asp:HyperLink>
+                    <asp:HyperLink runat="server" NavigateUrl="~/Catalogo.aspx"><i class="bi bi-grid"></i> Catalogo</asp:HyperLink>
+                    <asp:HyperLink runat="server" NavigateUrl="~/Eventos.aspx"><i class="bi bi-trophy"></i> Eventos</asp:HyperLink>
+                </nav>
+
+                <asp:PlaceHolder ID="phCliente" runat="server" Visible="false">
+                    <div class="nav-label">Mi cuenta</div>
+                    <nav class="side-nav">
+                        <asp:HyperLink runat="server" NavigateUrl="~/Cliente/Reservar.aspx"><i class="bi bi-calendar-plus"></i> Nueva reserva</asp:HyperLink>
+                        <asp:HyperLink runat="server" NavigateUrl="~/Cliente/MisReservas.aspx"><i class="bi bi-receipt"></i> Mis reservas</asp:HyperLink>
+                        <asp:HyperLink runat="server" NavigateUrl="~/Cliente/MisEventos.aspx"><i class="bi bi-ticket-perforated"></i> Mis entradas</asp:HyperLink>
+                    </nav>
+                </asp:PlaceHolder>
+
+                <asp:PlaceHolder ID="phTrabajador" runat="server" Visible="false">
+                    <div class="nav-label">Mi trabajo</div>
+                    <nav class="side-nav">
+                        <asp:HyperLink runat="server" NavigateUrl="~/Trabajador/Asignaciones.aspx"><i class="bi bi-clipboard-check"></i> Mis asignaciones</asp:HyperLink>
+                    </nav>
+                </asp:PlaceHolder>
+
+                <asp:PlaceHolder ID="phGestion" runat="server" Visible="false">
+                    <div class="nav-label">Gestion</div>
+                    <nav class="side-nav">
+                        <asp:HyperLink runat="server" NavigateUrl="~/Gestion/Panel.aspx"><i class="bi bi-speedometer2"></i> Panel</asp:HyperLink>
+                        <asp:HyperLink ID="lnkReservas" runat="server" NavigateUrl="~/Gestion/Reservas.aspx"><i class="bi bi-calendar-check"></i> Reservas</asp:HyperLink>
+                        <asp:HyperLink ID="lnkEquipos" runat="server" NavigateUrl="~/Gestion/Equipos.aspx"><i class="bi bi-joystick"></i> Equipos</asp:HyperLink>
+                        <asp:HyperLink ID="lnkEventos" runat="server" NavigateUrl="~/Gestion/Eventos.aspx"><i class="bi bi-calendar-event"></i> Eventos</asp:HyperLink>
+                        <asp:HyperLink ID="lnkReportes" runat="server" NavigateUrl="~/Gestion/Reportes.aspx"><i class="bi bi-bar-chart-line"></i> Reportes</asp:HyperLink>
+                        <asp:HyperLink ID="lnkUsuarios" runat="server" NavigateUrl="~/Gestion/Usuarios.aspx"><i class="bi bi-people"></i> Usuarios y permisos</asp:HyperLink>
+                    </nav>
+                </asp:PlaceHolder>
+
+                <div class="side-footer">
+                    <asp:PlaceHolder ID="phInvitado" runat="server">
+                        <div class="d-grid gap-2">
+                            <asp:HyperLink runat="server" NavigateUrl="~/Registro.aspx" CssClass="btn-mg"><i class="bi bi-person-plus"></i> Crear cuenta</asp:HyperLink>
+                            <asp:HyperLink runat="server" NavigateUrl="~/Login.aspx" CssClass="btn-ghost"><i class="bi bi-box-arrow-in-right"></i> Ingresar</asp:HyperLink>
+                        </div>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="phCuenta" runat="server" Visible="false">
+                        <div class="user-chip">
+                            <span class="avatar"><asp:Literal ID="litIniciales" runat="server" /></span>
+                            <div class="who">
+                                <b><asp:Literal ID="litNombre" runat="server" /></b>
+                                <small><asp:Literal ID="litRol" runat="server" /></small>
+                            </div>
+                            <asp:HyperLink runat="server" NavigateUrl="~/Salir.aspx" CssClass="logout" ToolTip="Cerrar sesion"><i class="bi bi-box-arrow-right"></i></asp:HyperLink>
+                        </div>
+                    </asp:PlaceHolder>
+                </div>
+            </aside>
+            <div class="backdrop" id="backdrop"></div>
+
+            <div class="main">
+                <div class="topbar">
+                    <button type="button" class="btn-menu" data-toggle-menu="1" aria-label="Menu"><i class="bi bi-list"></i></button>
+                    <span class="brand-name">MASTER<span>GAME</span></span>
+                    <span style="width: 40px"></span>
+                </div>
+                <main class="content">
+                    <asp:PlaceHolder ID="phAviso" runat="server" Visible="false">
+                        <div class="alert-mg <%: ClaseAviso %>" role="alert">
+                            <i class="bi <%: IconoAviso %>"></i>
+                            <div><asp:Literal ID="litAviso" runat="server" Mode="Encode" /></div>
+                        </div>
+                    </asp:PlaceHolder>
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+                <footer class="site-footer">
+                    <span>&copy; <%: DateTime.Now.Year %> MasterGame &middot; Alquiler de consolas y eventos gamer</span>
+                    <span>Atencion de 10:00 a 23:00</span>
+                </footer>
+            </div>
+        </div>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="<%: ResolveUrl("~/Scripts/site.js") %>"></script>
+    <asp:ContentPlaceHolder ID="Scripts" runat="server" />
+</body>
+</html>
